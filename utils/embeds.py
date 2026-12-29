@@ -1,3 +1,4 @@
+
 import discord
 
 from config import BOT_NAME, VERSION
@@ -8,7 +9,7 @@ def base_embed(
     description: str = None,
     color: discord.Color = None
 ) -> discord.Embed:
-    """Create a standard KYŌKA embed."""
+    """Create a standard Nayoa embed."""
 
     embed = discord.Embed(
         title=title,
@@ -24,10 +25,7 @@ def base_embed(
     return embed
 
 
-def success(
-    title: str = "Success",
-    description: str = None
-) -> discord.Embed:
+def success(title="Success", description=None):
     return base_embed(
         title=title,
         description=description,
@@ -35,10 +33,7 @@ def success(
     )
 
 
-def error(
-    title: str = "Error",
-    description: str = None
-) -> discord.Embed:
+def error(title="Error", description=None):
     return base_embed(
         title=title,
         description=description,
@@ -46,10 +41,7 @@ def error(
     )
 
 
-def warning(
-    title: str = "Warning",
-    description: str = None
-) -> discord.Embed:
+def warning(title="Warning", description=None):
     return base_embed(
         title=title,
         description=description,
@@ -57,10 +49,7 @@ def warning(
     )
 
 
-def info(
-    title: str = "Information",
-    description: str = None
-) -> discord.Embed:
+def info(title="Information", description=None):
     return base_embed(
         title=title,
         description=description,
@@ -69,9 +58,9 @@ def info(
 
 
 def premium(
-    title: str = "KYŌKA Premium",
-    description: str = None
-) -> discord.Embed:
+    title="Nayoa 2.0 Premium",
+    description=None
+):
     return base_embed(
         title=title,
         description=description,
@@ -79,10 +68,7 @@ def premium(
     )
 
 
-def creator(
-    title: str = "Creator",
-    description: str = None
-) -> discord.Embed:
+def creator(title="Creator", description=None):
     return base_embed(
         title=title,
         description=description,
@@ -90,28 +76,16 @@ def creator(
     )
 
 
-def set_author(
-    embed: discord.Embed,
-    user: discord.abc.User
-) -> discord.Embed:
-    """Add a Discord user's identity to an embed."""
-
+def set_author(embed, user):
     embed.set_author(
         name=str(user),
         icon_url=user.display_avatar.url
     )
-
     return embed
 
 
-def add_user_footer(
-    embed: discord.Embed,
-    user: discord.abc.User
-) -> discord.Embed:
-    """Add the user's name to the footer."""
-
+def add_user_footer(embed, user):
     embed.set_footer(
         text=f"{BOT_NAME} • Requested by {user}"
     )
-
     return embed
